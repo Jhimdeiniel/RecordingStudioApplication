@@ -8,12 +8,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class AlbumServiceImpl implements AlbumService {
-
     private static final int MIN_YEAR = 1900;
     private static final int MAX_YEAR = 2100;
 
     private final AlbumRepository albumRepository;
     private final ArtistRepository artistRepository;
+
+    public AlbumServiceImpl(AlbumRepository albumRepository) {
+        this(albumRepository, null);
+    }
 
     public AlbumServiceImpl(AlbumRepository albumRepository, ArtistRepository artistRepository) {
         this.albumRepository = albumRepository;
@@ -107,10 +110,11 @@ public class AlbumServiceImpl implements AlbumService {
             System.out.println("Validation Error: Year must be between " + MIN_YEAR + " and " + MAX_YEAR + ".");
             return false;
         }
-        if (!isValidId(artistId, "Artist")) {
+        if (artistId <= 0) {
+            System.out.println("Validation Error: Artist ID must be greater than 0.");
             return false;
         }
-        if (artistRepository.findById(artistId) == null) {
+        if (artistRepository != null && artistRepository.findById(artistId) == null) {
             System.out.println("Validation Error: Artist with ID " + artistId + " does not exist (or is archived).");
             return false;
         }

@@ -8,9 +8,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SongServiceImpl implements SongService {
-
     private final SongRepository songRepository;
     private final AlbumRepository albumRepository;
+
+    public SongServiceImpl(SongRepository songRepository) {
+        this(songRepository, null);
+    }
 
     public SongServiceImpl(SongRepository songRepository, AlbumRepository albumRepository) {
         this.songRepository = songRepository;
@@ -87,7 +90,6 @@ public class SongServiceImpl implements SongService {
         return songRepository.searchByTitle(keyword.trim());
     }
 
-
     private boolean isValidId(int id, String label) {
         if (id <= 0) {
             System.out.println("Validation Error: " + label + " ID must be greater than 0.");
@@ -109,10 +111,11 @@ public class SongServiceImpl implements SongService {
             System.out.println("Validation Error: Length cannot be blank.");
             return false;
         }
-        if (!isValidId(albumId, "Album")) {
+        if (albumId <= 0) {
+            System.out.println("Validation Error: Album ID must be greater than 0.");
             return false;
         }
-        if (albumRepository.findById(albumId) == null) {
+        if (albumRepository != null && albumRepository.findById(albumId) == null) {
             System.out.println("Validation Error: Album with ID " + albumId + " does not exist (or is archived).");
             return false;
         }

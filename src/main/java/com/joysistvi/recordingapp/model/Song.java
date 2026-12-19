@@ -1,7 +1,6 @@
 package com.joysistvi.recordingapp.model;
 
 public class Song {
-
     private int id;
     private String title;
     private String genre;
@@ -55,5 +54,6 @@ public class Song {
     public void setAlbumName(String albumName) { this.albumName = albumName; }
 
     public boolean isArchived() { return archived; }
+    public boolean getArchived() { return archived; }
     public void setArchived(boolean archived) { this.archived = archived; }
 }
